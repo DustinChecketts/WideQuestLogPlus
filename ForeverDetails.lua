@@ -92,10 +92,11 @@ function ns.CreateForeverDetails(parent, scroll, L)
 			end)
 			button:SetScript("OnLeave", GameTooltip_Hide)
 			button:SetScript("OnClick", function(self)
-				if not self.reward or self.reward.kind ~= "item" or not IsModifiedClick("CHATLINK") then return end
+				if not self.reward or self.reward.kind ~= "item" or not IsModifiedClick() then return end
 				C_QuestLog.SetSelectedQuest(self.questID)
 				local link = GetQuestLogItemLink(self.reward.type, self.reward.index)
-				if link and ChatEdit_InsertLink then ChatEdit_InsertLink(link) end
+				-- Delegate preview and chat linking to Blizzard's configured modified-click handler.
+				if link then HandleModifiedItemClick(link) end
 			end)
 			rewardButtons[i] = button
 		end

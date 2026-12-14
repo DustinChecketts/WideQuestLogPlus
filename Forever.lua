@@ -838,7 +838,7 @@ loader:SetScript("OnEvent", function(self, _, name)
 		frame:SetPoint(point[1], UIParent, point[3], point[4], point[5])
 	end
 
-	local tracker = ImportQuestieModule("QuestieTracker")
+	local tracker = TrackerFor()
 	if (tracker and type(tracker.Update) == "function") then
 		hooksecurefunc(tracker, "Update", RequestUpdate)
 	end
